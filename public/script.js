@@ -540,28 +540,6 @@ uk: {
   sortNewest: "Найновіші",
   sortOldest: "Найстаріші",
   sortPopular: "Популярні"
-},
-kp: {
-  settingsTitle: "설정",
-  languageTitle: "언어설정",
-  themeTitle: "화면빛갈",
-  themeLight: "밝은화면",
-  themeDark: "어두운화면",
-  mainTitle: "돌림종이 ✨",
-  subtitle: "모든 동지가 글을 쓰고 볼 수 있습네다.",
-  namePlaceholder: "이름 (선택)",
-  messagePlaceholder: "글을 적어주시오",
-  replyPlaceholder: "대답을 적어주시오 (500자까지)",
-  submit: "올리기",
-  footer: "품위에 어긋나는 말을 삼가해주십시오",
-  replyBtn: "대답하기",
-  replyNamePlaceholder: "이름 (선택)",
-  editWarning: "수정할 내용을 적어주시오:",
-  deleteWarning: "정말 지우겠습네까?",
-  sortLabel: "정렬 기준",
-  sortNewest: "최신순",
-  sortOldest: "오래된순",
-  sortPopular: "인기순"
 }
 };
 
@@ -706,3 +684,230 @@ if (sortSelect) {
     renderPosts(copy);
   });
 }
+
+
+// ===== Command Console (Enter to run) =====
+(function () {
+  const input = document.getElementById("cmdInput");
+  const title = document.getElementById("rpTitle") || document.querySelector("h1");
+  const body = document.body;
+
+  if (!input || !title || !body) return;
+
+  // Persistent UI elements
+  let echoEl = null;
+
+  function ensureEchoEl() {
+    if (echoEl) return echoEl;
+    echoEl = document.createElement("div");
+    echoEl.className = "rp-echo";
+    echoEl.setAttribute("aria-hidden", "true");
+    document.body.appendChild(echoEl);
+    return echoEl;
+  }
+
+  function setClass(className, on) {
+    body.classList.toggle(className, Boolean(on));
+  }
+
+  function toggleClass(className) {
+    body.classList.toggle(className);
+    return body.classList.contains(className);
+  }
+
+  function getLatestPostMessage() {
+    if (!Array.isArray(cachedPosts) || cachedPosts.length === 0) return "";
+    let latest = cachedPosts[0];
+    for (const p of cachedPosts) {
+      if ((p?.timestamp || 0) > (latest?.timestamp || 0)) latest = p;
+    }
+    return (latest?.message || "").trim();
+  }
+
+  function updateEcho() {
+    const enabled = body.classList.contains("rp-echo-on");
+    if (!enabled) {
+      if (echoEl) echoEl.remove();
+      echoEl = null;
+      return;
+    }
+
+    const msg = getLatestPostMessage();
+    const el = ensureEchoEl();
+    el.textContent = msg ? msg : "";
+  }
+
+  // Update echo automatically when posts change
+  const _originalRenderPosts = renderPosts;
+  if (!_originalRenderPosts.__echoWrapped) {
+    const wrapped = function (...args) {
+      _originalRenderPosts.apply(this, args);
+      updateEcho();
+    };
+    wrapped.__echoWrapped = true;
+    // Replace reference used elsewhere
+    renderPosts = wrapped;
+  }
+
+  // ----- Effects -----
+  function typewriterTitle() {
+    const full = (title.textContent || "").trim();
+    if (!full) return;
+
+    // If already typewriter mode, restore instantly
+    if (title.dataset.twActive === "1") {
+      title.textContent = title.dataset.twFull || full;
+      delete title.dataset.twActive;
+      delete title.dataset.twFull;
+      title.classList.remove("rp-typewriter-caret");
+      title.classList.remove("rp-typewriter-caret");
+      return;
+    }
+
+    title.dataset.twActive = "1";
+    title.dataset.twFull = full;
+    title.textContent = "";
+
+    title.classList.add("rp-typewriter-caret");
+    title.classList.add("rp-typewriter-caret");
+
+    let i = 0;
+    const step = () => {
+      // If user toggled off mid-way
+      if (title.dataset.twActive !== "1") return;
+      title.textContent = full.slice(0, i);
+      i += 1;
+      if (i <= full.length) {
+        setTimeout(step, 55);
+      }
+    };
+    step();
+  }
+
+  function partyBurst() {
+    // Title wiggle (short)
+    title.classList.add("rp-party-wiggle");
+    setTimeout(() => title.classList.remove("rp-party-wiggle"), 1100);
+
+    // Confetti burst
+    const confettiWrap = document.createElement("div");
+    confettiWrap.className = "rp-confetti-container";
+    confettiWrap.setAttribute("aria-hidden", "true");
+    document.body.appendChild(confettiWrap);
+
+    const count = 70;
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement("span");
+      p.className = "rp-confetti-piece";
+      p.style.left = Math.random() * 100 + "vw";
+      p.style.animationDelay = (Math.random() * 120) + "ms";
+      p.style.animationDuration = (900 + Math.random() * 900) + "ms";
+      p.style.transform = `translateY(-20px) rotate(${Math.random() * 360}deg)`;
+      p.style.opacity = String(0.9);
+      p.style.background = `hsl(${Math.floor(Math.random() * 360)}, 90%, 60%)`;
+      p.style.width = (6 + Math.random() * 6) + "px";
+      p.style.height = (10 + Math.random() * 10) + "px";
+      confettiWrap.appendChild(p);
+    }
+
+    setTimeout(() => confettiWrap.remove(), 1600);
+  }
+
+  function setFocus(on) {
+    setClass("rp-focus", on);
+    if (on) {
+      const msg = document.getElementById("message");
+      if (msg) msg.focus();
+    }
+  }
+
+  function setMono(on) {
+    setClass("rp-mono", on);
+  }
+
+  function setRepliesCollapsed(on) {
+    setClass("rp-collapse", on);
+  }
+
+  // ----- Command runner -----
+  function runCommand(raw) {
+    const cmd = (raw || "").trim().toLowerCase();
+    if (!cmd) return;
+
+    switch (cmd) {
+      // existing
+      case "rainbow":
+        title.classList.add("rp-rainbow");
+        break;
+      case "unrainbow":
+      case "rainbow off":
+      case "rainbowoff":
+        title.classList.remove("rp-rainbow");
+        break;
+
+      // 1) mono
+      case "mono":
+        setMono(toggleClass("rp-mono"));
+        break;
+      case "unmono":
+      case "mono off":
+      case "monooff":
+        setMono(false);
+        break;
+
+      // 3) focus
+      case "focus":
+        setFocus(toggleClass("rp-focus"));
+        break;
+      case "unfocus":
+      case "focus off":
+      case "focusoff":
+        setFocus(false);
+        break;
+
+      // 4) party
+      case "party":
+        partyBurst();
+        break;
+
+      // 6) collapse / expand
+      case "collapse":
+        setRepliesCollapsed(true);
+        break;
+      case "expand":
+        setRepliesCollapsed(false);
+        break;
+
+      // 8) typewriter
+      case "typewriter":
+        typewriterTitle();
+        break;
+
+      // 9) echo
+      case "echo":
+        toggleClass("rp-echo-on");
+        updateEcho();
+        break;
+      case "unecho":
+      case "echo off":
+      case "echooff":
+        setClass("rp-echo-on", false);
+        updateEcho();
+        break;
+
+      default:
+        // silent fail (more "big-tech" than alert)
+        input.classList.add("rp-cmd-shake");
+        setTimeout(() => input.classList.remove("rp-cmd-shake"), 320);
+        break;
+    }
+  }
+
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      runCommand(input.value);
+      input.value = "";
+    }
+  });
+})();

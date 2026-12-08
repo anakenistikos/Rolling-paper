@@ -1,5 +1,7 @@
 {
   "projects": {
     "default": "comeonguys-fe7ce"
-  }
+  },
+  "targets": {},
+  "etags": {}
 }

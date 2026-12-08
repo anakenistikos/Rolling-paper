@@ -543,3 +543,212 @@ footer {
   padding: 4px 8px;
   border-radius: 6px;
 }
+
+
+/* ===== Settings: Command ===== */
+.cmd-box { margin-top: 25px; 
+}
+
+.cmd-label {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  color: var(--text);
+}
+
+.cmd-input-wrap{
+  margin-top: 25px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--settings-border);
+  border-radius: 12px;
+  background: rgba(0,0,0,0.03);
+  transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+}
+
+:root.dark-theme .cmd-input-wrap{ background: rgba(255,255,255,0.04); }
+
+.cmd-input-wrap:focus-within{
+  border-color: rgba(43,124,255,0.55);
+  box-shadow: 0 0 0 4px rgba(43,124,255,0.18);
+  background: rgba(43,124,255,0.06);
+}
+
+.cmd-icon{ width: 18px; height: 18px; color: var(--muted); flex: 0 0 auto; }
+
+.cmd-input{
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.cmd-input::placeholder{ color: var(--muted); }
+
+.cmd-hint{
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.cmd-hint code{
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 12px;
+  padding: 1px 6px;
+  border-radius: 8px;
+  background: rgba(0,0,0,0.06);
+}
+
+:root.dark-theme .cmd-hint code{ background: rgba(255,255,255,0.08); }
+
+.rp-cmd-shake { animation: rpShake .32s ease; }
+@keyframes rpShake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  50% { transform: translateX(3px); }
+  75% { transform: translateX(-2px); }
+  100% { transform: translateX(0); }
+}
+
+/* ===== Command Effects ===== */
+
+/* 1) mono */
+body.rp-mono { filter: grayscale(1); }
+
+/* 3) focus */
+body.rp-focus header,
+body.rp-focus #posts-container,
+body.rp-focus footer {
+  opacity: 0.22;
+  filter: blur(1px);
+  transition: opacity .18s ease, filter .18s ease;
+}
+
+body.rp-focus #posts-container { pointer-events: none; }
+
+body.rp-focus #write {
+  position: relative;
+  z-index: 2;
+  border-radius: 12px;
+  padding: 12px;
+  background: rgba(255,255,255,0.7);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.10);
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+:root.dark-theme body.rp-focus #write{
+  background: rgba(2,6,23,0.85);
+  border-color: rgba(255,255,255,0.08);
+}
+
+/* 6) collapse replies */
+body.rp-collapse .reply-list,
+body.rp-collapse .reply-form {
+  display: none !important;
+}
+
+/* 4) party (title wiggle) */
+.rp-party-wiggle { animation: rpWiggle 0.9s ease-in-out; }
+@keyframes rpWiggle {
+  0% { transform: rotate(0deg) translateY(0); }
+  15% { transform: rotate(-2deg) translateY(-1px); }
+  35% { transform: rotate(2deg) translateY(-2px); }
+  55% { transform: rotate(-1.5deg) translateY(-1px); }
+  75% { transform: rotate(1deg) translateY(0); }
+  100% { transform: rotate(0deg) translateY(0); }
+}
+
+/* party confetti */
+.rp-confetti-container{
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 9999;
+}
+
+.rp-confetti-piece{
+  position: absolute;
+  top: -12px;
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  opacity: 0.95;
+  animation: rpConfettiFall 900ms linear forwards;
+}
+
+@keyframes rpConfettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(420deg); opacity: 0.9; }
+}
+
+/* 8) typewriter caret */
+h1.rp-typewriter-caret::after{
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 1.1em;
+  margin-left: 6px;
+  background: rgba(0,0,0,0.35);
+  border-radius: 2px;
+  vertical-align: -0.2em;
+  animation: rpCaretBlink 0.9s steps(1) infinite;
+}
+
+:root.dark-theme h1.rp-typewriter-caret::after{ background: rgba(255,255,255,0.55); }
+
+@keyframes rpCaretBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* 9) echo watermark */
+.rp-echo {
+  position: fixed;
+  left: 50%;
+  top: 58%;
+  transform: translate(-50%, -50%);
+  width: min(980px, 92vw);
+  text-align: center;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.07;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  font-size: clamp(26px, 5vw, 56px);
+  color: #000;
+}
+
+:root.dark-theme .rp-echo{ opacity: 0.06; color: #fff; }
+
+.rp-echo[data-hidden="true"] { display: none; }
+
+/* Rainbow effect */
+.rp-rainbow {
+  background: linear-gradient(
+    90deg,
+    #ff004c,
+    #ff7a00,
+    #ffe600,
+    #3dff00,
+    #00ffd5,
+    #0077ff,
+    #9b00ff,
+    #ff004c
+  );
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rpRainbowMove 3s linear infinite;
+}
+
+@keyframes rpRainbowMove {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}

@@ -3,13 +3,17 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Rolling Paper!</title>
+  <title>Rolling Paper</title>
+ 
   <link rel="stylesheet" href="style.css" />
-  <link rel="icon" type="image/png" href="favicon_RP/favicon-96x96.png" sizes="96x96" />
-  <link rel="icon" type="image/svg+xml" href="favicon_RP/favicon.svg" />
-  <link rel="shortcut icon" href="favicon_RP/favicon.ico" />
-  <link rel="apple-touch-icon" sizes="180x180" href="favicon_RP/apple-touch-icon.png" />
-  <link rel="manifest" href="favicon_RP/site.webmanifest" />
+  
+  <link rel="icon" type="image/png" href="/images/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+  <link rel="shortcut icon" href="/images/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+
 </head>
 <body>
   <header>
@@ -82,7 +86,6 @@
   <option value="fr">Français French</option>
   <option value="de">Deutsch German</option>
   <option value="uk">Українська Ukrainian</option>
-  <option value="kp">문화어 N.Korean</option>
 </select>
 </div>
 
@@ -95,6 +98,28 @@
           <span class="toggle-label" id="themeLabel">Light mode</span>
         </label>
       </div>
+
+ <!-- Settings: Command Console -->
+<div class="setting-group cmd-box" aria-label="Command">
+  <h3 class="cmd-label">Command (Beta)</h3>
+
+  <div class="cmd-input-wrap">
+    <svg class="cmd-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 4h6v6H4z" />
+      <path d="M14 4h6v6h-6z" />
+      <path d="M4 14h6v6H4z" />
+      <path d="M14 14h6v6h-6z" />
+    </svg>
+
+    <input id="cmdInput" class="cmd-input" type="text"
+      placeholder="Type a command…" autocomplete="off" spellcheck="false" />
+  </div>
+</div>
+
+</div>
+
+
     </div>
   </div>
 </body>
